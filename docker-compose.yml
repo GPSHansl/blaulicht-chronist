@@ -1,0 +1,19 @@
+# Blaulicht-Chronist – Abruf-/Abgleich-Container
+#   Läuft nur auf Aufruf (z. B. Aufgabenplanung -> update.sh). Die Skripte liegen daneben und werden
+#   eingebunden, Änderungen daran wirken also ohne Neubau des Images.
+#   Verbindungs- und Zugangsdaten kommen aus der Datei .env (Vorlage: .env.example).
+services:
+  pressearchiv-update:
+    build: .
+    image: pressearchiv-update:latest
+    environment:
+      PM_DB_HOST: ${PM_DB_HOST:?PM_DB_HOST fehlt in .env}
+      PM_DB_PORT: ${PM_DB_PORT:-5432}
+      PM_DB_NAME: ${PM_DB_NAME:-pressearchiv}
+      PM_DB_USER: ${PM_DB_USER:-pressearchiv}
+      PM_DB_PASSWORD: ${PM_DB_PASSWORD:?PM_DB_PASSWORD fehlt in .env}
+      PL_URL: ${PL_URL:-}
+      PL_TOKEN: ${PL_TOKEN:-}
+    volumes:
+      - ./pressearchiv.py:/app/pressearchiv.py:ro
+      - ./paperless_sync.py:/app/paperless_sync.py:ro
