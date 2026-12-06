@@ -1,4 +1,6 @@
-# 🚓 Blaulicht-Chronist
+<p align="center"><img src="assets/logo.svg" alt="Blaulicht-Chronist" width="760"></p>
+
+# Blaulicht-Chronist
 
 *Der fleißige Archivar für Bayerns Polizeimeldungen – er liest jeden Tag mit, schneidet die
 Sammelberichte in handliche Einzelmeldungen und legt alles ordentlich in PostgreSQL ab
@@ -115,3 +117,7 @@ SELECT o, count(*) FROM pm.meldung, unnest(orte) o GROUP BY 1 ORDER BY 2 DESC LI
 - Der Abruf ist höflich gedrosselt (Pausen zwischen Anfragen, eigener User-Agent) – bitte so lassen.
 - Die Inhalte sind Pressemitteilungen der Bayerischen Polizei; für die Weiterverwendung gelten deren
   Nutzungsbedingungen. Das Projekt ist für ein privates Archiv gedacht.
+
+## Lizenz
+
+[MIT](LICENSE)

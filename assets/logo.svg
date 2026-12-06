@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-labelledby="t d">
+  <title id="t">Blaulicht-Chronist</title>
+  <desc id="d">Blaues Rundumlicht über einem aufgeschlagenen Chronikbuch, daneben der Schriftzug Blaulicht-Chronist</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1d3a"/>
+      <stop offset="1" stop-color="#132f5c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5fb4ff" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#2f8cff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2f8cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd3ff"/>
+      <stop offset="0.35" stop-color="#3a9bff"/>
+      <stop offset="1" stop-color="#0d5bd6"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ab8ff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#6ab8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#6ab8ff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#6ab8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe8f5"/>
+    </linearGradient>
+    <pattern id="raute" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="16" height="16" fill="#ffffff"/>
+      <rect width="8" height="8" fill="#1f86e0"/>
+      <rect x="8" y="8" width="8" height="8" fill="#1f86e0"/>
+    </pattern>
+    <clipPath id="badge"><circle cx="130" cy="130" r="104"/></clipPath>
+  </defs>
+
+  <rect width="960" height="260" rx="28" fill="url(#bg)"/>
+
+  <!-- Abzeichen -->
+  <circle cx="130" cy="130" r="108" fill="#0a1830" stroke="#2f8cff" stroke-opacity="0.55" stroke-width="3"/>
+  <g clip-path="url(#badge)">
+    <circle cx="130" cy="88" r="96" fill="url(#glow)"/>
+    <!-- Lichtkegel -->
+    <path d="M150 82 L250 44 L250 112 Z" fill="url(#beam)"/>
+    <path d="M110 82 L10 44 L10 112 Z" fill="url(#beamL)"/>
+    <!-- Rautenband (unten) -->
+    <rect x="20" y="214" width="220" height="30" fill="url(#raute)" opacity="0.9"/>
+  </g>
+
+  <!-- Blaulicht -->
+  <rect x="96" y="104" width="68" height="14" rx="4" fill="#1b2b45" stroke="#4a6388" stroke-width="1.5"/>
+  <path d="M104 104 V86 a26 26 0 0 1 52 0 V104 Z" fill="url(#dome)" stroke="#bfe2ff" stroke-width="1.5"/>
+  <path d="M114 98 V88 a16 16 0 0 1 12 -15" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#8fcaff" stroke-width="4" stroke-linecap="round">
+    <line x1="130" y1="44" x2="130" y2="32"/>
+    <line x1="98" y1="56" x2="90" y2="48"/>
+    <line x1="162" y1="56" x2="170" y2="48"/>
+  </g>
+
+  <!-- Chronikbuch -->
+  <g transform="translate(130 168)">
+    <path d="M-86 -40 Q-44 -52 0 -36 Q44 -52 86 -40 L86 34 Q44 22 0 38 Q-44 22 -86 34 Z" fill="#0d5bd6"/>
+    <path d="M-80 -42 Q-40 -52 -2 -38 L-2 30 Q-40 18 -80 28 Z" fill="url(#page)"/>
+    <path d="M80 -42 Q40 -52 2 -38 L2 30 Q40 18 80 28 Z" fill="url(#page)"/>
+    <g stroke="#7f98bd" stroke-width="3" stroke-linecap="round">
+      <path d="M-68 -30 Q-44 -36 -16 -28"/>
+      <path d="M-68 -18 Q-44 -24 -16 -16"/>
+      <path d="M-68 -6 Q-44 -12 -16 -4"/>
+      <path d="M-68 6 Q-50 2 -32 6"/>
+      <path d="M16 -28 Q44 -36 68 -30"/>
+      <path d="M16 -16 Q44 -24 68 -18"/>
+      <path d="M16 -4 Q44 -12 68 -6"/>
+    </g>
+    <path d="M30 6 l10 10 l20 -22" fill="none" stroke="#1f86e0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Schriftzug -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="276" y="118" font-size="64" font-weight="700" fill="#ffffff" letter-spacing="0.5">Blaulicht<tspan fill="#4aa8ff">-</tspan>Chronist</text>
+    <text x="279" y="164" font-size="22" fill="#b9cbe6">Polizeimeldungen aus Bayern – gesammelt, zerlegt, durchsuchbar</text>
+    <g font-size="17" font-weight="600">
+      <rect x="279" y="190" width="124" height="34" rx="17" fill="#1f86e0" fill-opacity="0.22" stroke="#2f8cff" stroke-opacity="0.6"/>
+      <text x="341" y="213" text-anchor="middle" fill="#cfe6ff">PostgreSQL</text>
+      <rect x="415" y="190" width="132" height="34" rx="17" fill="#1f86e0" fill-opacity="0.22" stroke="#2f8cff" stroke-opacity="0.6"/>
+      <text x="481" y="213" text-anchor="middle" fill="#cfe6ff">Volltextsuche</text>
+      <rect x="559" y="190" width="138" height="34" rx="17" fill="#1f86e0" fill-opacity="0.22" stroke="#2f8cff" stroke-opacity="0.6"/>
+      <text x="628" y="213" text-anchor="middle" fill="#cfe6ff">Paperless-ngx</text>
+      <rect x="709" y="190" width="92" height="34" rx="17" fill="#1f86e0" fill-opacity="0.22" stroke="#2f8cff" stroke-opacity="0.6"/>
+      <text x="755" y="213" text-anchor="middle" fill="#cfe6ff">Docker</text>
+    </g>
+  </g>
+</svg>
