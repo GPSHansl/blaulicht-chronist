@@ -38,6 +38,7 @@ FELDER = {  # Name -> Datentyp
     "Meldungs-ID": "string", "Ort": "string", "Landkreis": "string",
     "Dienststelle": "string", "Quelle": "url",
 }
+STEUERZEICHEN = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 OFFEN_MAX = 300        # höchstens so viele hochgeladene, noch nicht verarbeitete Dokumente
 NEU_SENDEN_NACH = dt.timedelta(hours=12)   # danach gilt ein Upload als verloren
 
@@ -135,7 +136,9 @@ def text_fuer(m):
         f"Quelle: {m['url']}",
         f"Meldungs-ID: {m['meldungs_id']}",
     ]
-    return "\n".join(k for k in kopf if k) + "\n\n" + (m["text"] or "") + "\n"
+    text = "\n".join(k for k in kopf if k) + "\n\n" + (m["text"] or "") + "\n"
+    # Steuerzeichen (z. B. 0x1f aus der Quelle) lassen Paperless die Datei als binär ablehnen
+    return STEUERZEICHEN.sub("", text)
 
 
 def titel_fuer(m):
