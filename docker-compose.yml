@@ -1,11 +1,11 @@
 # Blaulicht-Chronist – Abruf-/Abgleich-Container
-#   Läuft nur auf Aufruf (z. B. Aufgabenplanung -> update.sh). Die Skripte liegen daneben und werden
-#   eingebunden, Änderungen daran wirken also ohne Neubau des Images.
+#   Läuft nur auf Aufruf (z. B. Aufgabenplanung -> update.sh).
+#   Image: ghcr.io/gpshansl/blaulicht-chronist (wird bei Bedarf lokal aus dem Dockerfile gebaut).
 #   Verbindungs- und Zugangsdaten kommen aus der Datei .env (Vorlage: .env.example).
 services:
   pressearchiv-update:
+    image: ghcr.io/gpshansl/blaulicht-chronist:latest
     build: .
-    image: pressearchiv-update:latest
     environment:
       PM_DB_HOST: ${PM_DB_HOST:?PM_DB_HOST fehlt in .env}
       PM_DB_PORT: ${PM_DB_PORT:-5432}
@@ -14,6 +14,7 @@ services:
       PM_DB_PASSWORD: ${PM_DB_PASSWORD:?PM_DB_PASSWORD fehlt in .env}
       PL_URL: ${PL_URL:-}
       PL_TOKEN: ${PL_TOKEN:-}
-    volumes:
-      - ./pressearchiv.py:/app/pressearchiv.py:ro
-      - ./paperless_sync.py:/app/paperless_sync.py:ro
+    # Zum Entwickeln: lokale Skripte statt der eingebauten verwenden
+    # volumes:
+    #   - ./pressearchiv.py:/app/pressearchiv.py:ro
+    #   - ./paperless_sync.py:/app/paperless_sync.py:ro

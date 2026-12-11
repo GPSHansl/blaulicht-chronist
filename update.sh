@@ -30,6 +30,7 @@ fi
 
 {
   echo "===== $(date '+%F %T') start: $ARGS"
+  $DC pull -q pressearchiv-update || echo "Hinweis: Image nicht aktualisiert (offline?) – nutze vorhandenes"
   $DC run --rm pressearchiv-update $ARGS
   rc=$?
   # neue Meldungen nach Paperless-ngx spiegeln (nur wenn PL_TOKEN in .env gesetzt)

@@ -35,7 +35,8 @@ Die Ortserkennung ist heuristisch: Rohwert in `meldung.ort`, normalisiert in `me
 | `pressearchiv.py` | Abruf, Auswertung, Speicherung |
 | `paperless_sync.py` | Spiegelung der Meldungen nach Paperless-ngx |
 | `schema.sql` | Schema `pm` (Tabellen, Indizes, Sichten) |
-| `docker-compose.yml`, `Dockerfile` | Job-Container `pressearchiv-update` (bindet die Skripte ein) |
+| `docker-compose.yml`, `Dockerfile` | Job-Container `pressearchiv-update` (Image `ghcr.io/gpshansl/blaulicht-chronist`) |
+| `.github/workflows/docker.yml` | baut das Image bei jedem Push auf `main` (amd64 + arm64) und legt es in der GitHub Container Registry ab |
 | `update.sh` | Aufruf für Cron bzw. die Synology-Aufgabenplanung, Log nach `update.log` |
 | `.env.example` | Vorlage für Verbindungs- und Zugangsdaten |
 
@@ -48,8 +49,11 @@ Die Ortserkennung ist heuristisch: Rohwert in `meldung.ort`, normalisiert in `me
    ```
    danach als `pressearchiv`: `psql -d pressearchiv -f schema.sql`
 2. **`.env`** aus `.env.example` kopieren und ausfüllen (`.env` ist per `.gitignore` ausgeschlossen).
-3. **Image bauen**: `docker compose build`
-   (Synology: Container Manager → Projekt → Erstellen → vorhandene `docker-compose.yml` verwenden)
+3. **Image holen**: `docker compose pull` – fertig gebaut unter
+   [`ghcr.io/gpshansl/blaulicht-chronist`](https://github.com/GPSHansl/blaulicht-chronist/pkgs/container/blaulicht-chronist)
+   (Tags `latest`, `sha-…`, bei Releases `x.y.z`). Selbst bauen geht mit `docker compose build`.
+   Synology: Container Manager → Projekt → Erstellen → vorhandene `docker-compose.yml` verwenden.
+   `update.sh` holt vor jedem Lauf das aktuelle Image.
 4. **Erstbefüllung**: `bash update.sh voll` (ca. 1,5 h für ~12.000 Artikel)
 5. **Regelmäßig** (z. B. 2× täglich, als root bzw. Docker-berechtigter Benutzer): `bash update.sh`
 
